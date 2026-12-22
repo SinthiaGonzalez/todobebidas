@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (contraseñas y claves)
+.env
+.env.*
+!.env.example
+
+# Archivos generados
+dist/
+build/
+.expo/
+coverage/
+*.log
+
+# Ajustes personales de Claude Code
+.claude/settings.local.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
