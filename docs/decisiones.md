@@ -73,7 +73,8 @@ flowchart LR
 - **Por qué:** una persona puede entrar desde el móvil o desde el navegador y su trabajo es el mismo. Los roles son admin, comercial y almacén.
 - **Cómo:** al iniciar sesión, la API entrega un token JWT que la app envía en cada petición.
 - **Importante:** ocultar una pantalla en la app no protege los datos. El permiso lo comprueba siempre la API.
-- **Excepción:** el escáner solo estará disponible en el móvil.
+- **Mismas funciones en todas partes:** cada rol puede hacer lo mismo desde el móvil y desde el ordenador. Solo cambia cómo se muestra según el tamaño de la pantalla.
+- **Única diferencia:** el código de barras se lee con la cámara en el móvil y se escribe en el ordenador.
 
 ## 7. Validación con Zod y documentación con Swagger
 
