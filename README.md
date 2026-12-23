@@ -7,14 +7,14 @@ ERP pequeño para una distribuidora de bebidas que vende a bares y restaurantes.
 ## Tecnologías
 
 - **App:** Expo (React Native), TypeScript, Expo Router y NativeWind.
-- **API:** Node.js, Express, Zod, JWT y Swagger.
+- **API:** Node.js, Express, TypeScript, Zod, JWT y Swagger.
 - **Base de datos:** PostgreSQL.
 
 ## Estructura
 
 ```text
 todobebidas/
-├── api/      Express + PostgreSQL (pendiente de crear)
+├── api/      Express + PostgreSQL (solo el borrador de las tablas)
 ├── client/   App Expo (pendiente de crear)
 ├── docs/     Idea, decisiones y organización
 └── openspec/ Especificaciones y cambios

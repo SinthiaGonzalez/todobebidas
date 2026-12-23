@@ -16,6 +16,11 @@ Qué se ha decidido en TodoBebidas y por qué. Si una decisión cambia, no se bo
 | 8 | Estilos con NativeWind | Decidida |
 | 9 | Tareas en GitHub Projects | Decidida |
 | 10 | Especificaciones con OpenSpec | Decidida |
+| 11 | SQL directo y migraciones | Decidida |
+| 12 | TypeScript en la API | Decidida |
+| 13 | DrawSQL para ver las tablas | Decidida |
+| 14 | Figma para diseñar las pantallas | Decidida |
+| 15 | API y base de datos publicadas en Oracle con Docker | Decidida |
 
 ## Estructura
 
@@ -59,7 +64,7 @@ flowchart LR
 - **Alternativa:** una base de datos no relacional, como MongoDB.
 - **Por qué:** los datos están muy relacionados. Además, una transacción garantiza que el pedido se guarda y el stock se descuenta, o que no ocurre ninguna de las dos cosas.
 - **Inconveniente:** hay que diseñar las tablas antes de programar.
-- **Dónde:** PostgreSQL 17 instalado en el ordenador para desarrollar y Neon para la versión en la nube.
+- **Dónde:** PostgreSQL 17 instalado en el ordenador para desarrollar y ~~Neon para la versión en la nube~~ (sustituida por la decisión 15).
 
 ## 5. Un solo repositorio
 
@@ -100,9 +105,42 @@ flowchart LR
 - **Por qué:** obliga a acordar qué se va a construir antes de programarlo y guarda el historial de cambios.
 - **Inconveniente:** añade pasos, así que no compensa en cambios muy pequeños.
 
+## 11. SQL directo y migraciones
+
+- **Alternativa:** un ORM, como Prisma o Drizzle, que genera el SQL.
+- **Por qué:** se ve lo que ocurre de verdad, se aprende SQL y es lo que pide la fase 7. Las consultas se lanzan con la librería `pg` y siempre con parámetros, para evitar la inyección SQL.
+- **Inconveniente:** hay que escribir más código y los tipos se definen a mano.
+- **Migraciones:** las tablas se definen en archivos `.sql` numerados, en `api/db/migrations/`. Una vez ejecutado, un archivo no se modifica: cada cambio va en uno nuevo. Esta forma de trabajar se conoce como *Database-as-Code*.
+
+## 12. TypeScript en la API
+
+- **Alternativa:** JavaScript, como en TaskFlow.
+- **Por qué:** ya se usó en la fase 4, la app también lo lleva y avisa de muchos errores antes de ejecutar.
+- **Inconveniente:** necesita algo más de configuración al principio.
+
+## 13. DrawSQL para ver las tablas
+
+- **Alternativas:** FigJam, que solo dibuja, y ChartDB, en el que no se encontró un MCP oficial.
+- **Por qué:** genera el diagrama a partir del SQL y tiene un MCP oficial y gratuito.
+- **Inconveniente:** en la versión gratuita, cada cambio genera un enlace nuevo. El enlace definitivo es el que se guarda en la cuenta.
+- **Importante:** mandan los archivos SQL del proyecto. El diagrama solo sirve para verlos.
+
+## 14. Figma para diseñar las pantallas
+
+- **Alternativa:** diseñar directamente en el código.
+- **Por qué:** permite ver y corregir cada pantalla, en móvil y en ordenador, antes de programarla.
+- **Inconveniente:** si cambia la pantalla, hay que actualizar también el diseño.
+
+## 15. API y base de datos publicadas en Oracle con Docker
+
+- **Alternativa:** Neon para la base de datos, como propone el enunciado de la fase 7.
+- **Por qué:** la API y la base de datos van juntas en un servidor que ya se usa, y se aprende a desplegarlas.
+- **Inconveniente:** las copias de seguridad y las actualizaciones hay que hacerlas a mano.
+- **Dos bases de datos:** para programar se usa el PostgreSQL instalado en el ordenador. La de Oracle es solo para la versión publicada. Las dos se crean con las mismas migraciones.
+- **Condiciones:** el servidor es compartido, así que TodoBebidas tendrá sus propios contenedores y no se tocará nada más. La base de datos no se abre a internet y sus datos se guardan en un volumen de Docker.
+
 ## Pendiente de decidir
 
 - Librería de componentes visuales, si se usa alguna.
 - Estado global: Context, Zustand o ambos.
-- Cómo hablar con PostgreSQL desde Express: SQL directo o un ORM.
-- Dónde desplegar la API.
+- Confirmar con el profesor que se puede usar Oracle en lugar de Neon.

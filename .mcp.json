@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "drawsql": {
+      "type": "http",
+      "url": "https://drawsql.app/mcp"
+    }
+  }
+}

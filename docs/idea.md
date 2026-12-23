@@ -31,6 +31,14 @@ Todos los roles pueden entrar desde el móvil y desde el ordenador, con las mism
 - **Escáner:** búsqueda de un producto por su código de barras para consultar o ajustar su stock. En el móvil se lee con la cámara y en el ordenador se escribe.
 - **Dashboard:** ventas, productos más vendidos y avisos de stock bajo.
 
+## Reglas del negocio
+
+- Se vende por **cajas completas**, nunca por unidades. El precio y el stock son siempre por caja.
+- Hay tres categorías: cervezas, vinos y refrescos.
+- El stock se descuenta al **confirmar** el pedido.
+- Si se cancela un pedido confirmado, el stock se devuelve.
+- Los precios se guardan sin IVA. El IVA se añadirá con las facturas.
+
 ## Funcionalidades opcionales
 
 - Proveedores y entradas de mercancía.
