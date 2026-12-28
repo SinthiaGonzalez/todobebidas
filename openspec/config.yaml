@@ -7,7 +7,7 @@ context: |
 
   Proyecto: TodoBebidas, un ERP pequeño para una distribuidora de bebidas que vende a bares y restaurantes.
   Leer docs/idea.md (alcance) y docs/decisiones.md (decisiones técnicas) antes de proponer cambios.
-  Estructura: api/ (Express, PostgreSQL, Zod, JWT, Swagger) y client/ (una sola app Expo para web, Android e iOS, con TypeScript, Expo Router y NativeWind).
+  Estructura: api/ (Express con TypeScript, PostgreSQL con SQL directo y migraciones en api/db/migrations/, Zod, JWT, Swagger) y client/ (una sola app Expo para web, Android e iOS, con TypeScript, Expo Router y NativeWind).
   Roles: admin, comercial y almacén. Los permisos se comprueban siempre en la API.
   Es un proyecto de aprendizaje: su responsable conoce React, pero no React Native.
   Usar lenguaje sencillo y explicar cada decisión con su alternativa, el porqué y el inconveniente.
