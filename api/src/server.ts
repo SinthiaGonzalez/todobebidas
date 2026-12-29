@@ -4,7 +4,7 @@ import { crearPool } from './db/pool.ts';
 
 try {
   const config = leerConfig(process.env);
-  const app = crearApp(crearPool(config));
+  const app = crearApp(crearPool(config), config.JWT_SECRET);
 
   app.listen(config.PORT, (error) => {
     if (error) {

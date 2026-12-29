@@ -21,6 +21,7 @@ Qué se ha decidido en TodoBebidas y por qué. Si una decisión cambia, no se bo
 | 13 | DrawSQL para ver las tablas | Decidida |
 | 14 | Figma para diseñar las pantallas | Decidida |
 | 15 | API y base de datos publicadas en Oracle con Docker | Decidida |
+| 16 | Cuentas internas y sesión de 8 horas | Decidida |
 
 ## Estructura
 
@@ -138,6 +139,19 @@ flowchart LR
 - **Inconveniente:** las copias de seguridad y las actualizaciones hay que hacerlas a mano.
 - **Dos bases de datos:** para programar se usa el PostgreSQL instalado en el ordenador. La de Oracle es solo para la versión publicada. Las dos se crean con las mismas migraciones.
 - **Condiciones:** el servidor es compartido, así que TodoBebidas tendrá sus propios contenedores y no se tocará nada más. La base de datos no se abre a internet y sus datos se guardan en un volumen de Docker.
+
+## 16. Cuentas internas y sesión de 8 horas
+
+- **Sin registro público:** la alternativa era que cada persona se registrara. Es una herramienta interna, así que las cuentas las crea un admin. El inconveniente es que nadie puede darse de alta por su cuenta.
+- **Primer admin con un comando:** la alternativa era crearlo en una migración, pero su contraseña quedaría en GitHub. El inconveniente es que hay que tener acceso al servidor.
+- **Contraseñas con `bcryptjs`:** la alternativa era `bcrypt` o Argon2, que usan código nativo. `bcryptjs` se instala igual en cualquier sistema. El inconveniente es que solo admite 72 bytes.
+- **Sesión de 8 horas:** la alternativa era una más larga, más cómoda pero con más riesgo si roban el token. El inconveniente es que hay que entrar cada jornada.
+- **El token solo lleva el identificador:** la alternativa era incluir el rol. Al consultarlo en cada petición, desactivar una cuenta o cambiar su rol tiene efecto inmediato. El inconveniente es una consulta más.
+- **Mismo mensaje en todos los rechazos:** la alternativa era decir qué dato falla, pero así se podría averiguar quién tiene cuenta. El inconveniente es que ayuda menos a quien se equivoca.
+
+## Pendiente antes de publicar
+
+- Limitar los intentos de inicio de sesión, para que nadie pueda probar muchas contraseñas seguidas.
 
 ## Pendiente de decidir
 
