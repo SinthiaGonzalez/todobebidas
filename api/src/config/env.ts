@@ -17,6 +17,7 @@ const esquema = z.object({
   DB_NAME: texto,
   DB_USER: texto,
   DB_PASSWORD: texto,
+  JWT_SECRET: z.string('es obligatoria').min(32, 'debe tener al menos 32 caracteres'),
 });
 
 export type Config = z.infer<typeof esquema>;

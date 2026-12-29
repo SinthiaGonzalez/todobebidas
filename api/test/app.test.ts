@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import type { AddressInfo } from 'node:net';
-import { test, type TestContext } from 'node:test';
-import express, { type Express } from 'express';
+import { test } from 'node:test';
+import express from 'express';
 import { crearApp } from '../src/app.ts';
 import type { BaseDatos } from '../src/db/pool.ts';
 import { manejarErrores } from '../src/middlewares/errores.ts';
+import { arrancar, CLAVE } from './ayudas.ts';
 
 // Bases de datos falsas: estas pruebas no necesitan PostgreSQL.
 const bdFunciona = { query: async () => ({ rows: [] }) } as unknown as BaseDatos;
@@ -14,16 +14,8 @@ const bdParada = {
   },
 } as unknown as BaseDatos;
 
-/** Arranca la app en un puerto libre y la cierra al acabar la prueba. */
-async function arrancar(t: TestContext, app: Express): Promise<string> {
-  const servidor = app.listen(0);
-  await new Promise((listo) => servidor.once('listening', listo));
-  t.after(() => servidor.close());
-  return `http://localhost:${(servidor.address() as AddressInfo).port}`;
-}
-
 test('estado: 200 si la base de datos responde', async (t) => {
-  const url = await arrancar(t, crearApp(bdFunciona));
+  const url = await arrancar(t, crearApp(bdFunciona, CLAVE));
   const res = await fetch(`${url}/api/v1/estado`);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { api: 'ok', baseDatos: 'ok' });
@@ -31,7 +23,7 @@ test('estado: 200 si la base de datos responde', async (t) => {
 
 test('estado: 503 si no responde, y la API sigue en marcha', async (t) => {
   t.mock.method(console, 'error', () => {});
-  const url = await arrancar(t, crearApp(bdParada));
+  const url = await arrancar(t, crearApp(bdParada, CLAVE));
   for (let intento = 0; intento < 2; intento++) {
     const res = await fetch(`${url}/api/v1/estado`);
     assert.equal(res.status, 503);
@@ -42,7 +34,7 @@ test('estado: 503 si no responde, y la API sigue en marcha', async (t) => {
 });
 
 test('404 con el formato común si la ruta no existe', async (t) => {
-  const url = await arrancar(t, crearApp(bdFunciona));
+  const url = await arrancar(t, crearApp(bdFunciona, CLAVE));
   const res = await fetch(`${url}/no-existe`);
   assert.equal(res.status, 404);
   assert.deepEqual(await res.json(), {
@@ -51,7 +43,7 @@ test('404 con el formato común si la ruta no existe', async (t) => {
 });
 
 test('400 con el formato común si el JSON está mal escrito', async (t) => {
-  const url = await arrancar(t, crearApp(bdFunciona));
+  const url = await arrancar(t, crearApp(bdFunciona, CLAVE));
   const res = await fetch(`${url}/api/v1/estado`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

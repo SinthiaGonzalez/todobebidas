@@ -2,7 +2,7 @@
 
 ERP pequeño para una distribuidora de bebidas que vende a bares y restaurantes. Reúne productos, stock, clientes y pedidos en una sola app que funciona en el navegador, en Android y en iOS.
 
-> **Estado:** en desarrollo. Ya existe la base de la API. La app todavía no está creada.
+> **Estado:** en desarrollo. Ya existen la base de la API y el inicio de sesión. La app todavía no está creada.
 
 ## Tecnologías
 
@@ -14,7 +14,7 @@ ERP pequeño para una distribuidora de bebidas que vende a bares y restaurantes.
 
 ```text
 todobebidas/
-├── api/      Express + PostgreSQL (base de la API)
+├── api/      Express + PostgreSQL (base e inicio de sesión)
 ├── client/   App Expo (pendiente de crear)
 ├── docs/     Idea, decisiones y organización
 └── openspec/ Especificaciones y cambios
@@ -44,13 +44,25 @@ todobebidas/
    Copy-Item .env.example .env
    ```
 
-4. Crea las tablas:
+4. Genera la clave de las sesiones y pégala en `JWT_SECRET`, dentro del `.env`:
+
+   ```powershell
+   node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+   ```
+
+5. Crea las tablas:
 
    ```powershell
    npm run migrate
    ```
 
-5. Arranca la API y abre <http://localhost:3000/api/v1/estado>:
+6. Crea la primera cuenta de admin. La contraseña no se ve al escribirla y debe tener al menos 10 caracteres:
+
+   ```powershell
+   npm run crear-admin
+   ```
+
+7. Arranca la API y abre <http://localhost:3000/api/v1/estado>:
 
    ```powershell
    npm run dev
@@ -65,6 +77,15 @@ todobebidas/
 | `npm run typecheck` | Comprueba los tipos |
 | `npm run build` | Compila la API en `dist/` |
 | `npm start` | Arranca la API ya compilada |
+
+### Inicio de sesión
+
+| Ruta | Qué hace |
+|---|---|
+| `POST /api/v1/auth/login` | Recibe `email` y `contrasena`. Devuelve un token de 8 horas y los datos de la persona |
+| `GET /api/v1/auth/yo` | Devuelve los datos de quien envía el token |
+
+El token se envía en la cabecera `Authorization: Bearer <token>`.
 
 ## Documentación
 

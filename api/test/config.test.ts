@@ -9,6 +9,7 @@ const completa = {
   DB_NAME: 'bebidas',
   DB_USER: 'ana',
   DB_PASSWORD: 'secreto-123',
+  JWT_SECRET: 'clave-de-prueba-con-32-caracteres-o-mas',
 };
 
 test('acepta una configuración completa', () => {
@@ -34,5 +35,14 @@ test('rechaza un puerto que no es un número y no muestra ningún valor', () => 
       error.message.includes('PORT: debe ser un número') &&
       !error.message.includes('hola') &&
       !error.message.includes('secreto-123'),
+  );
+});
+
+test('exige una clave de sesiones de al menos 32 caracteres y no la muestra', () => {
+  assert.throws(() => leerConfig({ ...completa, JWT_SECRET: undefined }), /JWT_SECRET: es obligatoria/);
+  assert.throws(
+    () => leerConfig({ ...completa, JWT_SECRET: 'corta' }),
+    (error: Error) =>
+      error.message.includes('JWT_SECRET: debe tener al menos 32 caracteres') && !error.message.includes('corta'),
   );
 });
